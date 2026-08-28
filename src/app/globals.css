@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nexor-green: #0B4A46;
+  --color-nexor-green-dark: #083835;
+  --color-nexor-yellow: #FFD600;
+  --color-nexor-cta: #FFD600;
+  --color-nexor-cta-hover: #ffde33;
+  --color-nexor-cta-text: #00514B;
+  --color-warm-white: #F5F1E7;
+
+  --font-serif: var(--font-instrument-serif), 'Instrument Serif', serif;
+  --font-sans: var(--font-instrument-sans), 'Instrument Sans', sans-serif;
+  --font-bricolage: var(--font-bricolage), 'Bricolage Grotesque', sans-serif;
+}
+
+:root {
+  --background: #0B4A46;
+  --foreground: #F5F1E7;
+}
+
+body {
+  background-color: #0B4A46;
+  color: #F5F1E7;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle question slide/fade transition (250ms) */
+@keyframes questionSlideFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-question-transition {
+  animation: questionSlideFade 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-question-transition {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
