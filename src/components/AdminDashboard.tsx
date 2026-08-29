@@ -56,6 +56,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSignOut }) => 
   const [loading, setLoading] = useState(true);
   const [expandedInterviewId, setExpandedInterviewId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isDeleting, setIsDeleting] = useState<string | null>(null);
 
   useEffect(() => {
     fetchInterviews();
@@ -73,6 +74,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSignOut }) => 
       console.error('[AdminDashboard] Failed to fetch interviews:', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDeleteInterview = async (id: string) => {
+    if (!window.confirm('Are you sure you want to delete this interview and all its responses? This action cannot be undone.')) {
+      return;
+    }
+
+    setIsDeleting(id);
+    try {
+      const res = await fetch(`/api/admin/interviews/${id}`, {
+        method: 'DELETE',
+      });
+      if (res.ok) {
+        setInterviews((prev) => prev.filter((i) => i.id !== id));
+        if (expandedInterviewId === id) {
+          setExpandedInterviewId(null);
+        }
+      } else {
+        const data = await res.json();
+        alert(data.error || 'Failed to delete interview');
+      }
+    } catch (err) {
+      console.error('Failed to delete interview:', err);
+      alert('An error occurred while deleting the interview.');
+    } finally {
+      setIsDeleting(null);
     }
   };
 
@@ -268,9 +296,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSignOut }) => 
                             <button
                               type="button"
                               onClick={() => toggleDetails(interview.id)}
-                              className="text-xs text-[#FFD600] hover:text-[#E5C200] font-bold underline underline-offset-4 cursor-pointer"
+                              className="text-xs text-[#FFD600] hover:text-[#E5C200] font-bold underline underline-offset-4 cursor-pointer mr-4"
                             >
                               {isExpanded ? 'Hide Details' : 'View Details'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteInterview(interview.id)}
+                              disabled={isDeleting === interview.id}
+                              className="text-xs text-red-400 hover:text-red-300 font-bold underline underline-offset-4 cursor-pointer disabled:opacity-50"
+                            >
+                              {isDeleting === interview.id ? 'Deleting...' : 'Delete'}
                             </button>
                           </td>
                         </tr>

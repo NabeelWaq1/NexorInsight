@@ -221,8 +221,25 @@ export const QuestionScreen: React.FC<QuestionScreenProps> = ({
       if (!result.sufficient) {
         if (followUpQuestion) {
           // If they already answered a follow up, but it's STILL insufficient (e.g., they just typed "yes").
-          // Force them to provide more detail.
-          setValidationError('Please provide a bit more detail to help us understand.');
+          // Client requested to accept whatever they provide for the follow up and move on.
+          const currentFollowUpInput = followUpInput;
+          const currentFollowUpQuestion = followUpQuestion;
+          
+          setFollowUpInput('');
+          onAnswerChange(textToEvaluate);
+
+          await saveResponseToSupabase({
+            followUpQ: currentFollowUpQuestion,
+            followUpAns: currentFollowUpInput,
+            isSufficient: false,
+            detectedLevel: result.detectedLevel,
+          });
+
+          if (isLast) {
+            onSubmit();
+          } else {
+            onNext();
+          }
           return;
         }
 
