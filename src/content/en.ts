@@ -82,12 +82,5 @@ export const enContent: ContentDictionary = {
       placeholder: "Type your answer here..."
     }
   ],
-  followUpQuestions: [
-    "Can you give a concrete example of when this becomes visible?",
-    "How does this affect everyday work?",
-    "What consequences does this have for collaboration, trust, or decision-making?",
-    "Who or what is most affected by this?",
-    "What would someone need to understand in order to see this more clearly?",
-    "Is this mainly an individual, team, leadership, or system-level pattern?"
-  ]
+  neutralFollowUp: "Would you like to say a little more about that?"
 };

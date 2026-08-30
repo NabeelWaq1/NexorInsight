@@ -49,12 +49,5 @@ export const svContent: ContentDictionary = {
       placeholder: enContent.questions[7].placeholder,
     }
   ],
-  followUpQuestions: [
-    "Kan du ge ett konkret exempel på när detta blir synligt?",
-    "Hur påverkar detta det dagliga arbetet?",
-    "Vilka konsekvenser får detta för samarbete, förtroende eller beslutsfattande?",
-    "Vem eller vad påverkas mest av detta?",
-    "Vad skulle någon behöva förstå för att se detta tydligare?",
-    "Är detta främst ett mönster på individ-, team-, lednings- eller systemnivå?"
-  ]
+  neutralFollowUp: "Skulle du vilja berätta lite mer om det?"
 };

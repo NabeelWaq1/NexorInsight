@@ -49,12 +49,5 @@ export const soContent: ContentDictionary = {
       placeholder: enContent.questions[7].placeholder,
     }
   ],
-  followUpQuestions: [
-    "Ma bixin kartaa tusaale dhab ah oo tilmaamaya markay tani muuqato?",
-    "Sidee tani u saameysaa shaqada maalinlaha ah?",
-    "Waa maxay cawaaqibka ay tani ku yeelato iskaashiga, kalsoonida, ama go'aan qaadashada?",
-    "Yaa ama waa maxay wax ugu badan ee ay tani saameyso?",
-    "Waa maxay waxa qof u baahan yahay inuu fahmo si uu tan ugu si cad u arko?",
-    "Miyaa tani inta badan tahay qofka, kooxda, hoggaanka, ama nidaamka guud?"
-  ]
+  neutralFollowUp: "Would you like to say a little more about that?"
 };

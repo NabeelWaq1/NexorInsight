@@ -49,12 +49,5 @@ export const fiContent: ContentDictionary = {
       placeholder: enContent.questions[7].placeholder,
     }
   ],
-  followUpQuestions: [
-    "Voitko antaa konkreettisen esimerkin siitä, milloin tämä tulee näkyväksi?",
-    "Miten tämä vaikuttaa jokapäiväiseen työhön?",
-    "Mitä seurauksia tällä on yhteistyölle, luottamukselle tai päätöksenteolle?",
-    "Kuka tai mikä kärsii tästä eniten?",
-    "Mitä jonkun pitäisi ymmärtää nähdäkseen tämän selkeämmin?",
-    "Onko tämä pääasiassa yksilö-, tiimi-, johto- vai järjestelmätason kuvio?"
-  ]
+  neutralFollowUp: "Would you like to say a little more about that?"
 };

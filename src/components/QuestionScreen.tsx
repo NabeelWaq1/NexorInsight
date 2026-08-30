@@ -243,12 +243,7 @@ export const QuestionScreen: React.FC<QuestionScreenProps> = ({
           return;
         }
 
-        const resolvedFollowUp =
-          typeof result.followUpIndex === 'number' &&
-          result.followUpIndex >= 0 &&
-          content.followUpQuestions[result.followUpIndex]
-            ? content.followUpQuestions[result.followUpIndex]
-            : result.followUpQuestion;
+        const resolvedFollowUp = result.followUpQuestion || content.neutralFollowUp;
 
         if (resolvedFollowUp) {
           setValidationError(null);

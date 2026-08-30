@@ -47,5 +47,5 @@ export interface ContentDictionary {
     notice: string;
   };
   questions: QuestionItem[];
-  followUpQuestions: string[];
+  neutralFollowUp: string;
 }

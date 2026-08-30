@@ -49,12 +49,5 @@ export const plContent: ContentDictionary = {
       placeholder: enContent.questions[7].placeholder,
     }
   ],
-  followUpQuestions: [
-    "Czy możesz podać konkretny przykład, kiedy to staje się widoczne?",
-    "Jak to wpływa na codzienną pracę?",
-    "Jakie konsekwencje ma to dla współpracy, zaufania lub podejmowania decyzji?",
-    "Kto lub co jest tym najbardziej dotknięte?",
-    "Co ktoś musiałby zrozumieć, aby zobaczyć to wyraźniej?",
-    "Czy jest to głównie wzorzec indywidualny, zespołowy, przywódczy czy systemowy?"
-  ]
+  neutralFollowUp: "Would you like to say a little more about that?"
 };

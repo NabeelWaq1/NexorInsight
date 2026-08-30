@@ -49,12 +49,5 @@ export const arContent: ContentDictionary = {
       placeholder: enContent.questions[7].placeholder,
     }
   ],
-  followUpQuestions: [
-    "هل يمكنك إعطاء مثال ملموس على متى يصبح هذا واضحاً؟",
-    "كيف يؤثر هذا على العمل اليومي؟",
-    "ما هي العواقب المترتبة على هذا بالنسبة للتعاون أو الثقة أو اتخاذ القرار؟",
-    "من أو ما هو الأكثر تأثراً بهذا؟",
-    "ما الذي يحتاج شخص ما لفهمه لرؤية هذا بوضوح أكبر؟",
-    "هل هذا نمط فردي أو جماعي أو قيادي أو على مستوى النظام بشكل أساسي؟"
-  ]
+  neutralFollowUp: "Would you like to say a little more about that?"
 };

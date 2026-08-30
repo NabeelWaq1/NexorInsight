@@ -49,12 +49,5 @@ export const kuContent: ContentDictionary = {
       placeholder: enContent.questions[7].placeholder,
     }
   ],
-  followUpQuestions: [
-    "Tu dikarî nimûneyek konkret bidî ku kengê ev tişt xuya dibe?",
-    "Ev çawa bandorê li xebata rojane dike?",
-    "Ev çi encaman li ser hevkarî, baweri, an biryardan çêdike?",
-    "Kî an çi herî zêde ji vê tiştî bandor dibîne?",
-    "Kesek çi hewce ye fêm bike da ku vê tiştî bi zelalî bibîne?",
-    "Gelo ev bi giranî nimûneyek takekesî, tîmê, rêveberiyê, an pergalê ye?"
-  ]
+  neutralFollowUp: "Would you like to say a little more about that?"
 };
