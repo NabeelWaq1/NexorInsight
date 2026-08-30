@@ -21,14 +21,12 @@ async function testFollowUpTranslation() {
   console.log('1. Fetching DeepL translation for German ("German")...');
   const deRes = await getTranslatedContent('German');
   console.log('DE Main Q1:', deRes.content.questions[0].text);
-  console.log('DE Follow-Up 1 (Index 0):', deRes.content.followUpQuestions[0]);
-  console.log('DE Follow-Up 2 (Index 1):', deRes.content.followUpQuestions[1]);
+  console.log('DE Follow-Up:', deRes.content.neutralFollowUp);
 
   console.log('\n2. Fetching DeepL translation for French ("French")...');
   const frRes = await getTranslatedContent('French');
   console.log('FR Main Q1:', frRes.content.questions[0].text);
-  console.log('FR Follow-Up 1 (Index 0):', frRes.content.followUpQuestions[0]);
-  console.log('FR Follow-Up 2 (Index 1):', frRes.content.followUpQuestions[1]);
+  console.log('FR Follow-Up:', frRes.content.neutralFollowUp);
 
   console.log('\nVERIFICATION SUCCESSFUL: Follow-up questions are fully translated in the ContentDictionary!');
 }

@@ -22,7 +22,7 @@ async function verifyAll() {
   const pt = await getTranslatedContent('Portuguese');
   console.log('PT Supported:', pt.supported);
   console.log('PT Q1 Text:', pt.content.questions[0].text);
-  console.log('PT Follow-up 1:', pt.content.followUpQuestions[0]);
+  console.log('PT Follow-up 1:', pt.content.neutralFollowUp);
   console.log('PT Completion Message:', pt.content.completion.message);
   console.log('PT UI Chrome Heading:', pt.content.intake.heading);
 

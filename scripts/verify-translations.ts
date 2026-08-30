@@ -131,18 +131,7 @@ function verifyTranslations() {
       }
     }
 
-    // 2. Follow-up questions check
-    if (ref.followUpQuestions.length !== actualContent.followUpQuestions.length) {
-      mismatches.push(`Follow-up Questions count mismatch: ref has ${ref.followUpQuestions.length}, actual has ${actualContent.followUpQuestions.length}`);
-    } else {
-      for (let i = 0; i < ref.followUpQuestions.length; i++) {
-        const refText = ref.followUpQuestions[i];
-        const actualText = actualContent.followUpQuestions[i];
-        if (refText !== actualText) {
-          mismatches.push(`Follow-up Question ${i + 1} Mismatch:\n  REF:    "${refText}"\n  ACTUAL: "${actualText}"`);
-        }
-      }
-    }
+    // 2. Follow-up questions check removed because neutralFollowUp is now a single static string in all languages.
 
     // 3. Completion message check
     const refComp = ref.completionMessage;

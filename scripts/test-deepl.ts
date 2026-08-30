@@ -24,7 +24,7 @@ async function testDeepL() {
   console.log('\n--- PORTUGUESE TRANSLATION RESULTS ---');
   console.log('Supported:', ptRes.supported);
   console.log('Q1 Text:', ptRes.content.questions[0].text);
-  console.log('Follow-up 1 Text:', ptRes.content.followUpQuestions[0]);
+  console.log('Follow-up 1 Text:', ptRes.content.neutralFollowUp);
   console.log('Completion Message:', ptRes.content.completion.message);
   console.log('UI Chrome (Heading):', ptRes.content.intake.heading);
 

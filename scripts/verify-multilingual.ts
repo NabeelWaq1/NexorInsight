@@ -14,7 +14,7 @@ async function testMultilingual() {
     console.log(`- Question Screen Next Button (UI Chrome, must be "Next"): "${content.questionScreen.nextButton}"`);
     console.log(`- Q1 Text (Translated): ${content.questions[0].text}`);
     console.log(`- Q1 Placeholder (UI Chrome, must be "Type your answer here..."): "${content.questions[0].placeholder}"`);
-    console.log(`- Follow-up 1 (Translated): ${content.followUpQuestions[0]}`);
+    console.log(`- Follow-up (Translated): ${content.neutralFollowUp}`);
     console.log(`- Completion Message (Translated): ${content.completion.message}`);
     console.log('-----------------------------------');
   }

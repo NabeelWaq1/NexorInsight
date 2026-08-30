@@ -86,7 +86,7 @@ export async function getTranslatedContent(languageInput: string): Promise<Trans
 
   const textsToTranslate: string[] = [
     ...enContent.questions.map((q) => q.text),
-    ...enContent.followUpQuestions,
+    enContent.neutralFollowUp,
     enContent.completion.message,
   ];
 
@@ -123,8 +123,8 @@ export async function getTranslatedContent(languageInput: string): Promise<Trans
       text: translatedStrings[idx],
     }));
 
-    const translatedFollowUps = translatedStrings.slice(8, 14);
-    const translatedCompletionMessage = translatedStrings[14];
+    const translatedFollowUp = translatedStrings[8];
+    const translatedCompletionMessage = translatedStrings[9];
 
     return {
       content: {
@@ -134,7 +134,7 @@ export async function getTranslatedContent(languageInput: string): Promise<Trans
           message: translatedCompletionMessage,
         },
         questions: translatedQuestions,
-        followUpQuestions: translatedFollowUps,
+        neutralFollowUp: translatedFollowUp,
       },
       supported: true,
     };
